@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Background Music -->
+<audio id="bgMusic" loop autoplay>
+    <source src="audio/backsound.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung elemen audio.
+</audio>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no">
+    <title>Website Tari Tradisional</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: #000; /* Warna latar untuk area di luar container */
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        .phone-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 0;
+            padding-bottom: 177.78%; /* 16:9 Aspect Ratio (height/width = 9/16 = 0.5625) */
+            overflow: hidden;
+            background-image: url("image/background.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            touch-action: none;
+        }
+        
+        @media (min-aspect-ratio: 9/16) {
+            .phone-container {
+                width: 56.25vh; /* 9/16 = 0.5625 */
+                height: 100vh;
+                padding-bottom: 0;
+            }
+        }
+
+        .button {
+            position: absolute;
+            cursor: pointer;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: 10;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0));
+            pointer-events: auto;
+            transform-origin: center;
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            will-change: transform;
+        }
+        
+        .button1:hover, .button1:focus {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+            outline: none;
+        }
+        
+        .button2:hover, .button2:focus {
+            transform: scale(1.1);
+            transform-origin: center;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+            outline: none;
+        }
+        
+        .button3:hover, .button3:focus {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+            outline: none;
+            text-decoration: none;
+        }
+        
+        .button1 {
+            background-image: url("image/button1.png");
+            width: 133px;
+            height: 113px;
+            top: 41.1%;
+            right: 69.5%;
+            transform: none;
+            max-width: 133px;
+            max-height: 113px;
+        }
+        
+        @media (max-width: 1000px) {
+            .button1 {
+                top: 42%; /* Moved down slightly */
+            }
+        }        
+        .button2 {
+            background-image: url("image/button2.png");
+            width: 235px;
+            height: 175px;
+            top: 65%;
+            left: 48.2%;
+            transform: translateX(-50%);
+            transform-origin: center;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            max-width: 235px;
+            max-height: 175px;
+        }
+        
+        @media (max-width: 1000px) {
+            .button2 {
+                left: 45%;
+                top: calc(67% - 10px); /* Moved down by 2% (from 65% to 67%) */
+            }
+        }
+        
+        .button2:hover, .button2:focus {
+            transform: translateX(-50%) scale(1.1);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+            outline: none;
+        }
+        
+        .button3 {
+            background-image: url("image/button3.png");
+            width: 125px;
+            height: 155px;
+            top: 57.2%;
+            right: 9%;
+            left: auto;
+            transform: none;
+            max-width: 125px;
+            max-height: 155px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 1000px) {
+            .button3 {
+                top: 57%; /* Moved down by 2% (from 55% to 57%) */
+            }
+        }
+        
+        /* Hide focus outline for mouse users but keep for keyboard navigation */
+        .button:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Base modal content style */
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: auto;
+            height: auto;
+            z-index: 1001;
+            object-fit: contain;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .next-close {
+            position: fixed;
+            right: 0;
+            left: 0;
+            margin: 0 auto;
+            bottom: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1002;
+            transition: all 0.3s ease;
+        }
+        
+        .next-close:hover {
+            background-color: #007bff !important; /* Warna biru solid dengan !important */
+            transform: scale(1.1) !important;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.8) !important; /* Efek glow biru */
+        }
+        
+        .next-close svg {
+            width: 24px;
+            height: 24px;
+            color: white !important;
+            fill: currentColor !important;
+            stroke: currentColor !important;
+        }
+        
+        /* Modal 1 - Full Background */
+        #modal1,
+        #modal2,
+        #page3a,
+        #page3b,
+        #popup11 {
+            background-color: rgba(0, 0, 0, 0.85);
+        }
+        
+        #modal1 .modal-content,
+        #modal2 .modal-content,
+        #page3a .modal-content,
+        #page3b .modal-content,
+        #popup11 .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+            background: none;
+            padding: 0;
+            border-radius: 0;
+        }
+        
+
+        .close {
+            color: white;
+            position: fixed;
+            top: 85%; /* Moved down from 635px to 85% from top */
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            width: 40px; /* Slightly larger for better touch target */
+            height: 40px;
+            text-align: center;
+            line-height: 40px; /* Adjusted for new height */
+            font-size: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1002;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+            background-color: rgba(0, 0, 0, 0.7); /* Slightly more visible */
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .close:hover {
+            transform: scale(1.1);
+            background-color: rgba(255, 0, 0, 0.5);
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Style untuk next-close sudah dipindah ke atas */
+
+        /* Gaya untuk halaman */
+        .page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 2000;
+        }
+        
+        .page.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Container untuk tombol kembali yang menutupi layar penuh */
+        .back-button-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2000;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 64%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2001;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 165px;
+            height: auto;
+            pointer-events: auto;
+        }
+        
+        @media (max-width: 1000px) {
+            .back-button {
+                top: 61%; /* Adjusted to be slightly lower on mobile */
+            }
+        }
+        
+        .back-button img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Sembunyikan back button saat popup aktif */
+        .popup-active .back-button,
+        .popup-active ~ .back-button-container .back-button,
+        .popup-active + .back-button-container .back-button {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        
+        .back-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+        }
+        
+        .fullscreen-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Gaya untuk container tombol-tombol di halaman 3 */
+        /* Container untuk tombol-tombol di halaman 3 */
+        .page3-buttons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        /* Gaya untuk tombol 1 */
+        /* Tombol 1 - Posisi tetap di kiri bawah */
+        .page3-btn-1, .page3-btn-2 {
+            position: fixed;
+            z-index: 2001;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        
+        /* Tombol 1 - Posisi tetap di kiri bawah */
+        .page3-btn-1 {
+            bottom: 114px;
+            left: 50%;
+            transform: translateX(-200px);
+            width: 130px;
+            height: auto;
+        }
+        
+        /* Tombol 2 - Posisi tetap di kanan bawah */
+        .page3-btn-2 {
+            bottom: 112px;
+            left: 50.5%;
+            transform: translateX(60px);
+            width: 140px;
+            height: auto;
+        }
+        
+        /* Adjust button positions for mobile */
+        @media (max-width: 1000px) {
+            .page3-btn-1 {
+                bottom: 190px; /* Raised up further from 150px */
+            }
+            
+            .page3-btn-2 {
+                bottom: 184px; /* Raised up further from 144px */
+            }
+        }
+        
+        .page3-btn-1:hover, .page3-btn-2:hover {
+            transform: translateX(var(--tx, 0)) scale(1.1);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+        }
+        
+        .page3-btn-1 { --tx: -200px; }
+        .page3-btn-2 { --tx: 60px; }
+        
+
+    </style>
+    <script>
+        // Handle background music autoplay
+document.addEventListener('DOMContentLoaded', function() {
+    const audio = document.getElementById('bgMusic');
+    audio.volume = 0.5; // Set volume to 50%
+    
+    // Try to play immediately
+    const playPromise = audio.play();
+    
+    // Handle autoplay restrictions
+    if (playPromise !== undefined) {
+        playPromise.catch(error => {
+            console.log("Autoplay dicegah oleh browser");
+        });
+    }
+    
+    // Handle audio errors
+    audio.addEventListener('error', function() {
+        console.error("Error loading audio file:", audio.error);
+    });
+});
+
+        // Lock the viewport scale - More aggressive approach
+        (function() {
+            // Prevent all touch events that could cause zooming
+            function preventZoom(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }
+
+            // Block all zooming attempts
+            document.addEventListener('touchstart', preventZoom, { passive: false });
+            document.addEventListener('touchmove', preventZoom, { passive: false });
+            document.addEventListener('touchend', preventZoom, { passive: false });
+            document.addEventListener('touchcancel', preventZoom, { passive: false });
+
+            // Block wheel events that could cause zooming
+            document.addEventListener('wheel', function(e) {
+                if(e.ctrlKey) {
+                    e.preventDefault();
+                    return false;
+                }
+            }, { passive: false });
+
+            // Block keyboard zoom (Ctrl +, Ctrl -)
+            document.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && 
+                    (e.key === '+' || e.key === '-' || e.key === '=' || 
+                     e.keyCode === 107 || e.keyCode === 109 || e.keyCode === 187 || e.keyCode === 189)) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+            // Force reset viewport scale
+            function resetViewport() {
+                const viewport = document.querySelector('meta[name=viewport]');
+                viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no';
+                document.body.style.zoom = 1.0;
+            }
+
+            // Reset on various events
+            window.addEventListener('resize', resetViewport);
+            window.addEventListener('orientationchange', resetViewport);
+            document.addEventListener('DOMContentLoaded', resetViewport);
+
+            // Initial reset
+            resetViewport();
+
+            // Prevent text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+
+            // Prevent context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+
+            // Force scale on load and orientation change
+            function resetScale() {
+                var viewport = document.querySelector('meta[name=viewport]');
+                viewport.content = viewport.content;
+                document.body.style.zoom = 1.0;
+            }
+
+            window.addEventListener('orientationchange', resetScale);
+            window.addEventListener('resize', resetScale);
+            document.addEventListener('DOMContentLoaded', resetScale);
+
+            // Prevent iOS rubber band effect
+            document.body.addEventListener('touchmove', function(e) {
+                if (!e.target.classList.contains('scrollable')) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+        })();
+
+        // Prevent zooming on mobile devices
+        document.addEventListener('touchmove', function(event) {
+            if (event.scale !== 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+
+        // Double tap prevention
+        let lastTap = 0;
+        document.addEventListener('touchend', function(event) {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTap;
+            if (tapLength < 300 && tapLength > 0) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            lastTap = currentTime;
+        });
+        // Fungsi openModal tidak lagi digunakan, dihandle oleh event delegation
+
+        function closeModal(id, event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            var modal = document.getElementById(id);
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                document.body.classList.remove('popup-active');
+            }
+            return false;
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                document.body.classList.remove('popup-active');
+            }
+        }
+
+        // Fungsi untuk menampilkan halaman
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Tampilkan halaman yang dipilih
+            const page = document.getElementById(pageId);
+            if (page) {
+                page.classList.add('active');
+            }
+            
+            // Jika kembali ke home, sembunyikan overlay
+            if (pageId === 'home') {
+                document.body.style.overflow = 'auto';
+            } else {
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // Fungsi button3 sekarang dihandle oleh event delegation
+        
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pastikan halaman home ditampilkan saat pertama kali dimuat
+            document.body.style.overflow = 'auto';
+            
+            // Pastikan semua modal disembunyikan saat halaman dimuat
+            var modals = document.getElementsByClassName('modal');
+            for (var i = 0; i < modals.length; i++) {
+                modals[i].style.display = 'none';
+                modals[i].removeAttribute('open');
+            }
+            document.body.classList.remove('popup-active');
+            
+            // Fungsi untuk menangani klik pada tombol modal
+            function handleModalButtonClick(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                var button = e.currentTarget;
+                var modalId = button.getAttribute('data-modal');
+                
+                if (modalId) {
+                    // Tutup semua modal terlebih dahulu
+                    var allModals = document.querySelectorAll('.modal');
+                    allModals.forEach(function(modal) {
+                        modal.style.display = 'none';
+                    });
+                    
+                    // Buka modal yang dipilih
+                    var modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = 'block';
+                        document.body.classList.add('popup-active');
+                    }
+                }
+            }
+            
+            // Event delegation untuk tombol di phone-container
+            document.querySelector('.phone-container').addEventListener('click', function(e) {
+                var button = e.target.closest('[data-modal], [data-page]');
+                if (!button) return;
+                
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Jika tombol modal
+                var modalId = button.getAttribute('data-modal');
+                if (modalId) {
+                    // Tutup semua modal terlebih dahulu
+                    var allModals = document.querySelectorAll('.modal');
+                    allModals.forEach(function(modal) {
+                        modal.style.display = 'none';
+                    });
+                    
+                    // Buka modal yang dipilih
+                    var modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = 'block';
+                        document.body.classList.add('popup-active');
+                    }
+                }
+                
+                // Jika tombol page
+                var pageId = button.getAttribute('data-page');
+                if (pageId) {
+                    // Tutup semua modal
+                    var allModals = document.querySelectorAll('.modal');
+                    allModals.forEach(function(modal) {
+                        modal.style.display = 'none';
+                    });
+                    document.body.classList.remove('popup-active');
+                    
+                    // Tampilkan halaman
+                    showPage(pageId);
+                }
+            });
+            
+            // Tambahkan event listener untuk tombol-tombol di page3
+            document.querySelectorAll('.page3-buttons [data-modal]').forEach(function(button) {
+                button.addEventListener('click', handleModalButtonClick);
+            });
+            
+            // Tambahkan event listener untuk tombol next di modal
+            document.addEventListener('click', function(e) {
+                const nextButton = e.target.closest('.next-close');
+                if (!nextButton) return;
+                
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const currentModal = nextButton.closest('.modal');
+                const nextModalId = nextButton.getAttribute('data-next-modal');
+                
+                if (currentModal && nextModalId) {
+                    // Tutup modal saat ini
+                    currentModal.style.display = 'none';
+                    
+                    // Buka modal berikutnya
+                    const nextModal = document.getElementById(nextModalId);
+                    if (nextModal) {
+                        nextModal.style.display = 'block';
+                        document.body.classList.add('popup-active');
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="button button1" data-modal="modal1" role="button" aria-label="Buka Gambar 1"></div>
+        <div class="button button2" data-modal="modal2" role="button" aria-label="Buka Gambar 2"></div>
+        <div class="button button3" data-page="page3" role="button" aria-label="Buka Halaman 3"></div>
+    </div>
+
+    <div id="modal1" class="modal" style="display: none;">
+        <span class="close" onclick="closeModal('modal1', event)" aria-label="Tutup">&times;</span>
+        <img class="modal-content" id="img01" src="./image/image1.png" alt="Gambar 1" onerror="this.style.display='none'; document.getElementById('error1').style.display='block';">
+        <p id="error1" style="display:none; color:white; text-align:center; margin-top:50px;">Gambar tidak dapat dimuat</p>
+    </div>
+
+    <div id="modal2" class="modal" style="display: none;">
+        <span class="close" onclick="closeModal('modal2', event)" aria-label="Tutup">&times;</span>
+        <img class="modal-content" id="img02" src="./image/image2.png" alt="Gambar 2" onerror="this.style.display='none'; document.getElementById('error2').style.display='block';">
+        <p id="error2" style="display:none; color:white; text-align:center; margin-top:50px;">Gambar tidak dapat dimuat</p>
+    </div>
+
+    <!-- Halaman untuk menampilkan image3 -->
+    <div id="page3" class="page">
+        <div class="back-button-container">
+            <div class="back-button" onclick="showPage('home')">
+                <img src="image/cls.png" alt="Kembali">
+            </div>
+        </div>
+        <img src="./image/image3.png" alt="Gambar 3" class="fullscreen-image" onerror="this.onerror=null; this.style.display='none'; document.getElementById('error3').style.display='block';">
+        
+        <!-- Tombol-tombol popup -->
+        <div class="page3-buttons">
+            <img src="image/btn1.png" class="page3-btn-1" 
+                 data-modal="page3a" 
+                 alt="Button 1">
+            <img src="image/btn2.png" class="page3-btn-2" 
+                 data-modal="page3b" 
+                 alt="Button 2">
+        </div>
+        
+        <p id="error3" style="display:none; color:white; text-align:center; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);">Gambar tidak dapat dimuat</p>
+        
+        <!-- Popup untuk halaman 3 -->
+        <div id="page3a" class="modal">
+            <img class="modal-content" src="image/popup1.png" alt="Popup 1" onerror="this.style.display='none'">
+            <span class="close next-close" data-next-modal="popup11" aria-label="Next">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </span>
+        </div>
+        
+        <div id="popup11" class="modal">
+            <span class="close" onclick="closeModal('popup11', event)" aria-label="Tutup">&times;</span>
+            <img class="modal-content" src="image/popup11.png" alt="Popup 11" onerror="this.style.display='none'">
+        </div>
+        
+        <div id="page3b" class="modal">
+            <span class="close" onclick="closeModal('page3b', event)" aria-label="Tutup">&times;</span>
+            <img class="modal-content" src="image/popup2.png" alt="Popup 2" onerror="this.style.display='none'">
+        </div>
+    </div>
+
